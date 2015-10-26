@@ -1,5 +1,5 @@
 # Grails 3 Migration Notes
-During the migration process tracked by #44, several points were addressed in the Grails Shiro plugin. The present page attempts to list them.
+During the migration process tracked by [#44](https://github.com/pledbrook/grails-shiro/issues/44), several points were addressed in the Grails Shiro plugin. The present page attempts to list them.
 
 ## Changes
 * The projects file structure was changed using the excellent [migrate2-grails3](https://grails.org/plugin/migrate2-grails3) plugin :
