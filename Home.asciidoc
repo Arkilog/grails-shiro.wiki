@@ -1,0 +1,3 @@
+Welcome to the grails-shiro wiki!
+
+https://github.com/Arkilog/grails-shiro/wiki/Grails3MigrationNotes[Grails 3 Migration Notes]
