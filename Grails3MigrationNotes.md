@@ -1,16 +1,37 @@
 # Grails 3 Migration Notes
-
-During the migration process, several points were addressed in the Grails Shiro plugin. The present page attempts to list them.
+During the migration process tracked by #44, several points were addressed in the Grails Shiro plugin. The present page attempts to list them.
 
 ## Changes
-* The file structure was changed using the excellent [migrate2-grails3](https://grails.org/plugin/migrate2-grails3) plugin :
-  * [SHIRO2_ROOT/](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/) -> [SHIRO3_ROOT/grails-shiro](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/grails-shiro)
-  * [SHIRO2_ROOT/test/projects/annotation-test](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/annotation-test) -> [SHIRO3_ROOT/annotation-test](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/annotation-test)
-  * [SHIRO2_ROOT/test/projects/cli-tests](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/cli-tests) -> [SHIRO3_ROOT/cli-tests](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/cli-tests)
-  * [SHIRO2_ROOT/test/projects/default](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/default) -> [SHIRO3_ROOT/default](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/default)
-  * [SHIRO2_ROOT/test/projects/native-realm-only](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/native-realm-only) -> [SHIRO3_ROOT/native-realm-](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/native-realm-only)only
-  * [SHIRO2_ROOT/test/projects/native-session](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/native-session) -> [SHIRO3_ROOT/native-session](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/native-session)
-  * [SHIRO2_ROOT/test/projects/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/spring-filter) -> [SHIRO3_ROOT/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/spring-filter)
-  * [SHIRO2_ROOT/test/projects/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/wildcard-realm) -> [SHIRO3_ROOT/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/wildcard-realm)
+* The projects file structure was changed using the excellent [migrate2-grails3](https://grails.org/plugin/migrate2-grails3) plugin :
+    * For the main project (the plugin)
+        * [shiro2/](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/) -> [shiro3/grails-shiro](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/grails-shiro)
+    * And it's test suite :
+        * [shiro2/test/projects/annotation-test](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/annotation-test) -> [shiro3/annotation-test](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/annotation-test)
+        * [shiro2/test/projects/cli-tests](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/cli-tests) -> [shiro3/cli-tests](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/cli-tests)
+        * [shiro2/test/projects/default](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/default) -> [shiro3/default](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/default)
+        * [shiro2/test/projects/native-realm-only](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/native-realm-only) -> [shiro3/native-realm-](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/native-realm-only)only
+        * [shiro2/test/projects/native-session](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/native-session) -> [shiro3/native-session](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/native-session)
+        * [shiro2/test/projects/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/spring-filter) -> [shiro3/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/spring-filter)
+        * [shiro2/test/projects/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/wildcard-realm) -> [shiro3/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/wildcard-realm)
+* Multi project build was enabled in [shiro3/settings.gradle](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/settings.gradle)
+* Each sample project received a `compile project(":grails-shiro")` dependency
 * Shiro library bumped to 1.2.4
-* 
+* Travis build [.travis.yml](https://github.com/pledbrook/grails-shiro/tree/master/.travis.yml) :
+    * Jdk7 and Jdk8 variants
+    * Firefox setup using Xvfb
+    * Less verbose builds while providing useful Gradle output (-i option + grep)
+    * Runs gradle tests on the plugin and the sample projects (integrationTest)
+
+## Limitations
+* Legacy configuration doesn't work, please check these sample cofigurations for workarounds :
+  * [Annotations](https://github.com/pledbrook/grails-shiro/blob/master/shiro3/annotation-test/grails-app/conf/application.yml#L113)
+  * [Native sessions](https://github.com/pledbrook/grails-shiro/blob/master/shiro3/native-session/grails-app/conf/application.yml#L113)
+  * [Spring filters](https://github.com/pledbrook/grails-shiro/blob/master/shiro3/spring-filter/grails-app/conf/application.yml#L113)
+* The `default` sample project is disabled since it uses
+
+## Future
+Many things could be done in the future :
+ * Use traits for `accessControl` instead of dynamic methods
+ * Use `@CompileStatic` in interceptors (as a consequence of using traits)
+ * Setup automatic publishing to bintray via Travis CI
+
