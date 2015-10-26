@@ -30,7 +30,7 @@ During the migration process tracked by [#44](https://github.com/pledbrook/grail
 * The `default` sample project is disabled since it uses
 
 ## Future
-Many things could be done in the future :
+Many things could be done in the future, this is a proposal :
  * Use traits for `accessControl` instead of dynamic methods
  * Use `@CompileStatic` in interceptors (as a consequence of using traits)
  * Setup automatic publishing to bintray via Travis CI
