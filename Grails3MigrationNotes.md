@@ -14,6 +14,7 @@ During the migration process tracked by [#44](https://github.com/pledbrook/grail
         * [shiro2/test/projects/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/spring-filter) -> [shiro3/spring-filter](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/spring-filter)
         * [shiro2/test/projects/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/wildcard-realm) -> [shiro3/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/wildcard-realm)
 * Multi project build was enabled in [shiro3/settings.gradle](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/settings.gradle)
+* Web xml configuration is not used anymore which drops support for Ini configuration
 * Each sample project received a `compile project(":grails-shiro")` dependency
 * Shiro library bumped to 1.2.4
 * Travis build [.travis.yml](https://github.com/pledbrook/grails-shiro/tree/master/.travis.yml) :
