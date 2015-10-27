@@ -15,6 +15,7 @@ During the migration process tracked by [#44](https://github.com/pledbrook/grail
         * [shiro2/test/projects/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro2/test/projects/wildcard-realm) -> [shiro3/wildcard-realm](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/wildcard-realm)
 * Multi project build was enabled in [shiro3/settings.gradle](https://github.com/pledbrook/grails-shiro/tree/master/shiro3/settings.gradle)
 * Web xml configuration is not used anymore which drops support for Ini configuration in favor of a [pure bean DSL](https://github.com/pledbrook/grails-shiro/blob/master/shiro3/grails-shiro/src/main/groovy/shiro/ShiroGrailsPlugin.groovy#L93)
+* Security Filters are not used anymore in favor of [interceptors](https://github.com/pledbrook/grails-shiro/blob/master/shiro3/wildcard-realm/grails-app/controllers/AuthInterceptor.groovy), using this command `create-security-interceptor` should enable a default interceptor.
 * Each sample project received a `compile project(":grails-shiro")` dependency
 * Shiro library bumped to 1.2.4
 * Travis build [.travis.yml](https://github.com/pledbrook/grails-shiro/tree/master/.travis.yml) :
